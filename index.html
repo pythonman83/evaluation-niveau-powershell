@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Évaluation diagnostic PowerShell TSSR — Positionnement en entrée de formation. 20 questions QCM · 30 minutes. MODE 83, Draguignan.">
+  <meta name="author" content="MODE 83 — Formation TSSR">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Évaluation diagnostic PowerShell TSSR — Positionnement en entrée de formation. 20 questions QCM · 30 minutes. MODE 83, Draguignan.">
+  <meta name="theme-color" content="#0a0e27">
+  <meta property="og:title" content="Évaluation Diagnostic PowerShell TSSR | MODE 83">
+  
+  
+
+  <!-- Bootstrap 5.3.0 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- jsPDF 2.5.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- jsPDF AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.7.1/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon-400x400.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <title>Évaluation Diagnostic PowerShell TSSR | MODE 83</title>
+
+  <style>
+    /* ============================================
+       VARIABLES CSS — PALETTE PREMIUM TSSR
+       ============================================ */
+    :root {
+      --ps-gold:       #f0c674;
+      --ps-gold-bright:#ffd98a;
+      --ps-blue:       #3b82f6;
+      --ps-blue-deep:  #1e40af;
+      --ps-cyan:       #06b6d4;
+      --ps-green:      #10b981;
+      --ps-red:        #ef4444;
+      --ps-orange:     #f59e0b;
+      --ps-purple:     #8b5cf6;
+
+      --bg-primary:    #0a0e27;
+      --bg-secondary:  #111736;
+      --bg-tertiary:   #1a2145;
+      --bg-card:       rgba(26,33,69,0.7);
+      --bg-card-hover: rgba(26,33,69,0.9);
+
+      --text-primary:  #f5f7ff;
+      --text-secondary:#c5cce5;
+      --text-muted:    #8892b0;
+
+      --border-glass:  rgba(240,198,116,0.25);
+      --border-subtle: rgba(255,255,255,0.1);
+
+      --shadow-glow: 0 0 40px rgba(240,198,116,0.15);
+      --shadow-card: 0 10px 40px rgba(0,0,0,0.4);
+      --shadow-lift: 0 15px 50px rgba(0,0,0,0.5), 0 0 30px rgba(240,198,116,0.2);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    [data-bs-theme="light"] {
+      --bg-primary:    #f5f7fb;
+      --bg-secondary:  #ffffff;
+      --bg-tertiary:   #edf0f7;
+      --bg-card:       rgba(255,255,255,0.85);
+      --bg-card-hover: rgba(255,255,255,1);
+      --text-primary:  #1a1f3a;
+      --text-secondary:#3a4161;
+      --text-muted:    #6b7280;
+      --border-glass:  rgba(30,64,175,0.2);
+      --border-subtle: rgba(0,0,0,0.08);
+      --shadow-glow:   0 0 40px rgba(59,130,246,0.1);
+      --shadow-card:   0 10px 30px rgba(0,0,0,0.08);
+      --shadow-lift:   0 15px 50px rgba(0,0,0,0.15);
+    }
+
+    /* ============================================
+       BASE
+       ============================================ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(240,198,116,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(59,130,246,0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(6,182,212,0.08)  0%, transparent 40%);
+      z-index: -1; pointer-events: none;
+      animation: floatBg 20s ease-in-out infinite alternate;
+    }
+    [data-bs-theme="light"] body::before {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(30,64,175,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(6,182,212,0.06) 0%, transparent 40%);
+    }
+    @keyframes floatBg {
+      0%   { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    h1,h2,h3,h4,h5,h6 { font-weight:700; letter-spacing:-0.02em; line-height:1.3; }
+    h1 { font-size: clamp(2rem,5vw,3.5rem); }
+    h2 { font-size: clamp(1.75rem,3.5vw,2.5rem); margin-bottom:1.5rem; }
+    h3 { font-size: clamp(1.35rem,2.5vw,1.75rem); margin-bottom:1rem; }
+    p  { margin-bottom: 1rem; }
+
+    *:focus-visible { outline:3px solid var(--ps-gold); outline-offset:3px; border-radius:4px; }
+
+    /* ============================================
+       BARRE DE PROGRESSION SCROLL
+       ============================================ */
+    .progress-bar-fixed {
+      position: fixed; top:0; left:0;
+      height: 4px; width: 0%;
+      background: linear-gradient(90deg, var(--ps-gold), var(--ps-cyan), var(--ps-blue));
+      z-index: 1060;
+      box-shadow: 0 0 10px var(--ps-gold);
+      transition: width 0.1s ease;
+    }
+
+    /* ============================================
+       HEADER & NAV
+       ============================================ */
+    .site-header {
+      position: sticky; top:0; z-index:1050;
+      background: rgba(10,14,39,0.85);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-glass);
+      transition: background var(--transition);
+    }
+    [data-bs-theme="light"] .site-header { background: rgba(245,247,251,0.9); }
+
+    .navbar-brand-custom {
+      display:flex; align-items:center; gap:0.75rem;
+      font-weight:800; font-size:1.15rem;
+      color: var(--text-primary); text-decoration:none;
+      transition: color var(--transition);
+    }
+    .navbar-brand-custom:hover { color: var(--ps-gold); }
+
+    .brand-icon {
+      width:42px; height:42px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, var(--ps-gold), var(--ps-blue));
+      border-radius:10px; color:#fff; font-size:1.3rem;
+      box-shadow: 0 4px 15px rgba(240,198,116,0.4);
+    }
+
+    .nav-link-custom {
+      color: var(--text-secondary); font-weight:500;
+      padding:0.5rem 1rem; border-radius: var(--radius-sm);
+      text-decoration:none; transition: all var(--transition);
+    }
+    .nav-link-custom:hover { color: var(--ps-gold); background: rgba(240,198,116,0.08); }
+
+    .theme-toggle {
+      width:44px; height:44px; border-radius:50%;
+      background: var(--bg-card); border:1px solid var(--border-glass);
+      color: var(--ps-gold); font-size:1.2rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover { background: var(--ps-gold); color: var(--bg-primary); transform:rotate(20deg); }
+
+    /* ============================================
+       SKIP LINK
+       ============================================ */
+    .skip-link {
+      position:absolute; top:-40px; left:0;
+      background: var(--ps-gold); color: var(--bg-primary);
+      padding:0.5rem 1rem; font-weight:700; z-index:2000; text-decoration:none;
+    }
+    .skip-link:focus { top:0; }
+
+    /* ============================================
+       GLASS CARD
+       ============================================ */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding:2rem; box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      position:relative; overflow:hidden;
+    }
+    .glass-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--ps-gold), var(--ps-blue), var(--ps-cyan));
+      opacity:0.7;
+    }
+
+    /* ============================================
+       CALLOUT
+       ============================================ */
+    .callout {
+      border-radius: var(--radius-md); padding:1.25rem 1.5rem;
+      margin:1.5rem 0; display:flex; gap:1rem;
+      align-items:flex-start; border-left:4px solid;
+    }
+    .callout i { font-size:1.5rem; flex-shrink:0; margin-top:2px; }
+    .callout-info  { background:rgba(59,130,246,0.10);  border-left-color: var(--ps-blue); }
+    .callout-info i { color: var(--ps-blue); }
+    .callout-tip   { background:rgba(16,185,129,0.10);  border-left-color: var(--ps-green); }
+    .callout-tip i { color: var(--ps-green); }
+    .callout-warn  { background:rgba(245,158,11,0.10);  border-left-color: var(--ps-orange); }
+    .callout-warn i { color: var(--ps-orange); }
+    .callout-title { font-weight:700; margin-bottom:0.4rem; color: var(--text-primary); }
+
+    /* ============================================
+       FADE-IN
+       ============================================ */
+    .fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top:1px solid var(--border-glass);
+      padding:3rem 0 2rem; margin-top:5rem; text-align:center;
+    }
+    .footer-brand { font-size:1.4rem; font-weight:800; color: var(--ps-gold); margin-bottom:0.5rem; }
+    .footer-text  { color: var(--text-muted); font-size:0.95rem; margin-bottom:1rem; }
+    .footer-meta  {
+      font-size:0.85rem; color: var(--text-muted);
+      padding-top:1.5rem; border-top:1px solid var(--border-subtle); margin-top:1.5rem;
+    }
+
+    /* ============================================
+       SCROLL TOP
+       ============================================ */
+    .scroll-top {
+      position:fixed; bottom:2rem; right:2rem;
+      width:50px; height:50px; border-radius:50%;
+      background: linear-gradient(135deg, var(--ps-gold), var(--ps-blue));
+      color:#fff; border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; box-shadow:0 5px 20px rgba(240,198,116,0.4);
+      opacity:0; visibility:hidden; transition:all var(--transition); z-index:1000;
+    }
+    .scroll-top.visible { opacity:1; visibility:visible; }
+    .scroll-top:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(240,198,116,0.6); }
+
+    /* ============================================
+       SCROLLBAR
+       ============================================ */
+    ::-webkit-scrollbar { width:12px; height:12px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); border-left:1px solid var(--border-subtle); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--ps-gold) 0%, var(--ps-blue) 50%, var(--ps-cyan) 100%);
+      border-radius:100px; border:2px solid var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--ps-gold-bright) 0%, var(--ps-blue) 45%, var(--ps-cyan) 100%); }
+
+    /* ============================================
+       SECTION BLOCK
+       ============================================ */
+    .section-block { padding:4rem 0; position:relative; }
+    .section-number {
+      font-family:'JetBrains Mono',monospace;
+      color: var(--ps-gold); font-size:0.9rem;
+      letter-spacing:0.1em; text-transform:uppercase;
+      margin-bottom:0.5rem;
+    }
+    .section-title { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .section-icon {
+      width:56px; height:56px;
+      display:flex; align-items:center; justify-content:center;
+      border-radius: var(--radius-md); font-size:1.6rem; color:#fff; flex-shrink:0;
+    }
+    .section-icon.gold   { background: linear-gradient(135deg,#f0c674,#c69b4d); }
+    .section-icon.green  { background: linear-gradient(135deg,#10b981,#059669); }
+    .section-icon.purple { background: linear-gradient(135deg,#8b5cf6,#6d28d9); }
+    .section-icon.blue   { background: linear-gradient(135deg,#3b82f6,#1e40af); }
+
+    /* ============================================
+       ÉCRAN IDENTIFICATION
+       ============================================ */
+    .screen { display:none; }
+    .screen.active { display:block; }
+
+    .hero-eval { padding:4rem 0 3rem; text-align:center; }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.5rem 1.25rem;
+      background: rgba(240,198,116,0.12);
+      border:1px solid var(--border-glass);
+      border-radius:100px; color: var(--ps-gold);
+      font-weight:600; font-size:0.9rem;
+      margin-bottom:1.5rem;
+      letter-spacing:0.05em; text-transform:uppercase;
+    }
+
+    .hero-eval h1 {
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--ps-gold) 50%, var(--ps-cyan) 100%);
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+      margin-bottom:1rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem,2vw,1.3rem);
+      color: var(--text-secondary); max-width:700px;
+      margin:0 auto 2rem; line-height:1.6;
+    }
+
+    .eval-stats {
+      display:flex; justify-content:center; gap:2.5rem; flex-wrap:wrap; margin-bottom:3rem;
+    }
+    .eval-stat { text-align:center; }
+    .eval-stat-value { font-size:2rem; font-weight:800; color: var(--ps-gold); display:block; }
+    .eval-stat-label { font-size:0.95rem; color: var(--text-muted); margin-top:0.25rem; }
+
+    /* Formulaire identification */
+    .form-card {
+      background: var(--bg-card);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding:2.5rem;
+      box-shadow: var(--shadow-card);
+      position:relative; overflow:hidden;
+      max-width:700px; margin:0 auto;
+    }
+    .form-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--ps-gold), var(--ps-blue), var(--ps-cyan));
+    }
+
+    .form-label-custom {
+      font-weight:600; font-size:0.9rem;
+      letter-spacing:0.06em; text-transform:uppercase;
+      color: var(--text-muted); margin-bottom:0.5rem;
+    }
+    .form-control-custom {
+      width:100%;
+      background: rgba(10,14,39,0.6);
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding:0.85rem 1rem;
+      color: var(--text-primary);
+      font-family:'Inter',sans-serif; font-size:1rem;
+      transition: all var(--transition);
+      outline:none;
+    }
+    [data-bs-theme="light"] .form-control-custom {
+      background: rgba(255,255,255,0.9);
+      color: var(--text-primary);
+    }
+    .form-control-custom:focus {
+      border-color: var(--ps-gold);
+      box-shadow: 0 0 0 3px rgba(240,198,116,0.2);
+    }
+    .form-control-custom::placeholder { color: var(--text-muted); }
+
+    .datetime-display {
+      background: rgba(240,198,116,0.08);
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding:1rem 1.25rem;
+      display:flex; align-items:center; gap:0.75rem;
+      margin-top:0.5rem;
+    }
+    .datetime-display i { color: var(--ps-gold); font-size:1.2rem; }
+    .datetime-text {
+      font-family:'JetBrains Mono',monospace;
+      color: var(--ps-gold); font-size:0.95rem; font-weight:600;
+    }
+
+    .btn-start {
+      width:100%;
+      padding:1rem 2rem;
+      background: linear-gradient(135deg, var(--ps-gold), var(--ps-orange));
+      border:none; border-radius: var(--radius-md);
+      color: var(--bg-primary); font-weight:800; font-size:1.1rem;
+      cursor:pointer; transition: all var(--transition);
+      margin-top:1.5rem; letter-spacing:0.02em;
+      box-shadow: 0 8px 25px rgba(240,198,116,0.35);
+      display:flex; align-items:center; justify-content:center; gap:0.75rem;
+    }
+    .btn-start:hover:not(:disabled) { transform:translateY(-3px); box-shadow:0 12px 35px rgba(240,198,116,0.5); }
+    .btn-start:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
+
+    /* ============================================
+       ÉCRAN QUIZ — BARRE TIMER STICKY
+       ============================================ */
+    .quiz-sticky-bar {
+      position: sticky; top: 66px; z-index:900;
+      background: rgba(10,14,39,0.92);
+      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border-glass);
+      padding:0.85rem 0;
+      transition: background var(--transition);
+    }
+    [data-bs-theme="light"] .quiz-sticky-bar { background: rgba(245,247,251,0.95); }
+
+    .quiz-bar-inner {
+      display:flex; align-items:center; gap:1.5rem;
+      flex-wrap:wrap; justify-content:space-between;
+    }
+
+    .quiz-stagiaire {
+      display:flex; align-items:center; gap:0.5rem;
+      font-weight:700; color: var(--text-primary); font-size:0.92rem;
+    }
+    .quiz-stagiaire i { color: var(--ps-gold); }
+
+    /* Timer widget */
+    .timer-widget {
+      display:flex; align-items:center; gap:0.75rem;
+      background: var(--bg-card);
+      border:1px solid var(--border-glass);
+      border-radius:100px;
+      padding:0.5rem 1.25rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .timer-widget.warn  { border-color: var(--ps-orange); box-shadow: 0 0 20px rgba(245,158,11,0.3); }
+    .timer-widget.danger { border-color: var(--ps-red); box-shadow:0 0 20px rgba(239,68,68,0.4); animation: timerPulse 0.8s ease-in-out infinite; }
+    @keyframes timerPulse { 0%,100% { box-shadow: 0 0 20px rgba(239,68,68,0.4); } 50% { box-shadow: 0 0 35px rgba(239,68,68,0.8); } }
+
+    .timer-icon { font-size:1.1rem; transition: color var(--transition); }
+    .timer-widget          .timer-icon { color: var(--ps-green); }
+    .timer-widget.warn     .timer-icon { color: var(--ps-orange); }
+    .timer-widget.danger   .timer-icon { color: var(--ps-red); }
+
+    .timer-value {
+      font-family:'JetBrains Mono',monospace;
+      font-size:1.35rem; font-weight:700;
+      color: var(--ps-green); letter-spacing:0.04em;
+      transition: color var(--transition);
+      min-width:60px; text-align:center;
+    }
+    .timer-widget.warn   .timer-value  { color: var(--ps-orange); }
+    .timer-widget.danger .timer-value  { color: var(--ps-red); }
+    .timer-label { font-size:0.72rem; color: var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; }
+
+    /* Progress réponses */
+    .quiz-progress-wrap {
+      display:flex; align-items:center; gap:0.75rem;
+    }
+    .quiz-progress-bar-bg {
+      width:120px; height:6px;
+      background: var(--bg-tertiary);
+      border-radius:100px; overflow:hidden;
+    }
+    .quiz-progress-bar-fill {
+      height:100%; border-radius:100px;
+      background: linear-gradient(90deg, var(--ps-gold), var(--ps-cyan));
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .quiz-progress-label {
+      font-family:'JetBrains Mono',monospace;
+      font-size:0.8rem; font-weight:700; color: var(--text-muted);
+      min-width:50px;
+    }
+
+    /* ============================================
+       QUESTIONS QCM
+       ============================================ */
+    .quiz-section-title {
+      font-size:0.75rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.12em; color: var(--text-muted);
+      display:flex; align-items:center; gap:0.6rem;
+      margin:2.5rem 0 1rem;
+    }
+    .quiz-section-title::after { content:''; flex:1; height:1px; background: var(--border-subtle); }
+
+    .question-card {
+      background: var(--bg-card);
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      border:1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding:1.75rem;
+      margin-bottom:1.25rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      position:relative;
+    }
+    .question-card:hover { border-color: var(--border-glass); }
+    .question-card.answered { border-color: rgba(240,198,116,0.3); }
+    .question-card.correct  { border-color: rgba(16,185,129,0.5);  background: rgba(16,185,129,0.06); }
+    .question-card.wrong    { border-color: rgba(239,68,68,0.5);    background: rgba(239,68,68,0.06); }
+
+    .question-num-badge {
+      position:absolute; top:-1px; left:-1px;
+      background: linear-gradient(135deg, var(--ps-gold), var(--ps-blue));
+      color:#fff; font-family:'JetBrains Mono',monospace;
+      font-size:0.7rem; font-weight:700; letter-spacing:0.1em;
+      padding:0.25rem 0.7rem;
+      border-radius: var(--radius-lg) 0 var(--radius-sm) 0;
+    }
+
+    .question-text {
+      font-size:1rem; font-weight:600; color: var(--text-primary);
+      line-height:1.5; margin:0.75rem 0 1.25rem;
+      padding-top:0.5rem;
+    }
+    .question-text code {
+      font-family:'JetBrains Mono',monospace;
+      background: rgba(240,198,116,0.12);
+      color: var(--ps-gold);
+      padding:0.1rem 0.4rem; border-radius:4px;
+      font-size:0.9em;
+    }
+    [data-bs-theme="light"] .question-text code {
+      background: rgba(30,64,175,0.08); color: #b45309;
+    }
+
+    /* Options radio */
+    .options-list { display:flex; flex-direction:column; gap:0.55rem; }
+
+    .option-item input[type="radio"] {
+      position:absolute; opacity:0; width:0; height:0;
+    }
+    .option-label {
+      display:flex; align-items:center; gap:0.85rem;
+      padding:0.8rem 1.1rem;
+      background: rgba(10,14,39,0.4);
+      border:1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor:pointer;
+      transition: all var(--transition);
+      color: var(--text-secondary); font-size:0.95rem;
+      user-select:none;
+    }
+    [data-bs-theme="light"] .option-label { background: rgba(245,247,251,0.6); }
+    .option-label:hover { border-color: rgba(240,198,116,0.5); background: rgba(240,198,116,0.06); color: var(--text-primary); }
+
+    .option-item input[type="radio"]:checked ~ .option-label {
+      background: rgba(240,198,116,0.15);
+      border-color: var(--ps-gold);
+      color: var(--text-primary);
+    }
+
+    .option-dot {
+      width:18px; height:18px; border-radius:50%; flex-shrink:0;
+      border:2px solid var(--text-muted);
+      display:flex; align-items:center; justify-content:center;
+      transition: all var(--transition);
+    }
+    .option-item input[type="radio"]:checked ~ .option-label .option-dot {
+      background: var(--ps-gold);
+      border-color: var(--ps-gold);
+    }
+    .option-dot::after {
+      content:''; width:8px; height:8px; border-radius:50%;
+      background:#fff; opacity:0; transition: opacity 0.2s;
+    }
+    .option-item input[type="radio"]:checked ~ .option-label .option-dot::after { opacity:1; }
+
+    .option-letter {
+      font-family:'JetBrains Mono',monospace;
+      font-size:0.72rem; font-weight:700;
+      color: var(--text-muted); min-width:16px;
+      transition: color var(--transition);
+    }
+    .option-item input[type="radio"]:checked ~ .option-label .option-letter { color: var(--ps-gold); }
+
+    .option-text code {
+      font-family:'JetBrains Mono',monospace;
+      background: rgba(240,198,116,0.10);
+      color: var(--ps-gold); padding:0.1rem 0.4rem;
+      border-radius:4px; font-size:0.88em;
+    }
+    [data-bs-theme="light"] .option-text code { background: rgba(30,64,175,0.08); color: #b45309; }
+
+    /* Résultat option (après soumission) */
+    .option-label.is-correct {
+      background: rgba(16,185,129,0.18);
+      border-color: var(--ps-green);
+      color: var(--text-primary);
+    }
+    .option-label.is-wrong-selected {
+      background: rgba(239,68,68,0.18);
+      border-color: var(--ps-red);
+      color: var(--text-primary);
+    }
+    .option-label.result-mode { cursor:default; pointer-events:none; }
+
+    /* Icône résultat question */
+    .q-result-icon {
+      position:absolute; top:1rem; right:1rem;
+      font-size:1.3rem;
+    }
+    .q-result-icon.ok  { color: var(--ps-green); }
+    .q-result-icon.ko  { color: var(--ps-red); }
+    .q-result-icon.skip { color: var(--ps-orange); }
+
+    /* ============================================
+       BOUTON SOUMETTRE
+       ============================================ */
+    .btn-submit-wrap { text-align:center; padding:2.5rem 0; }
+
+    .btn-submit {
+      padding:1rem 3rem;
+      background: linear-gradient(135deg, var(--ps-gold), var(--ps-orange));
+      border:none; border-radius: var(--radius-md);
+      color: var(--bg-primary); font-weight:800; font-size:1.1rem;
+      cursor:pointer; transition: all var(--transition);
+      letter-spacing:0.02em;
+      box-shadow:0 8px 25px rgba(240,198,116,0.35);
+      display:inline-flex; align-items:center; gap:0.75rem;
+    }
+    .btn-submit:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(240,198,116,0.5); }
+    .btn-submit:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+    .unanswered-warning {
+      margin-top:0.75rem;
+      font-size:0.88rem; color: var(--ps-orange);
+      display:none;
+    }
+    .unanswered-warning.visible { display:block; }
+
+    /* ============================================
+       ÉCRAN RÉSULTATS
+       ============================================ */
+    .result-score-card {
+      text-align:center; padding:3rem 2rem 2rem;
+      background: var(--bg-card);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border-radius: var(--radius-lg);
+      border:1px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
+      margin-bottom:2rem;
+      position:relative; overflow:hidden;
+    }
+    .result-score-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:4px;
+      background: linear-gradient(90deg, var(--ps-gold), var(--ps-blue), var(--ps-cyan));
+    }
+
+    .score-circle {
+      width:140px; height:140px;
+      border-radius:50%;
+      border:4px solid var(--border-glass);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      margin:0 auto 1.5rem;
+      position:relative;
+      background: radial-gradient(circle at center, rgba(240,198,116,0.1), transparent 70%);
+    }
+    .score-circle-value {
+      font-size:2.8rem; font-weight:800;
+      color: var(--ps-gold); line-height:1;
+    }
+    .score-circle-total {
+      font-size:0.9rem; color: var(--text-muted);
+      font-family:'JetBrains Mono',monospace;
+    }
+    .score-pct {
+      font-size:1.3rem; font-weight:700; color: var(--text-secondary);
+      margin-bottom:1rem;
+    }
+
+    /* Badge niveau résultat */
+    .level-result-badge {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      padding:0.6rem 1.5rem;
+      border-radius:100px; font-weight:800; font-size:1.05rem;
+      text-transform:uppercase; letter-spacing:0.08em;
+      margin-bottom:1rem;
+    }
+    .level-debutant     { background:rgba(240,198,116,0.2); color: var(--ps-gold);    border:2px solid rgba(240,198,116,0.5); }
+    .level-intermediaire{ background:rgba(59,130,246,0.2);  color:#93c5fd;             border:2px solid rgba(59,130,246,0.5); }
+    .level-avance       { background:rgba(6,182,212,0.2);   color: var(--ps-cyan);     border:2px solid rgba(6,182,212,0.5); }
+    .level-expert       { background:rgba(139,92,246,0.2);  color:#c4b5fd;             border:2px solid rgba(139,92,246,0.5); }
+
+    /* Observation */
+    .observation-card {
+      background: linear-gradient(135deg, rgba(240,198,116,0.08), rgba(59,130,246,0.05));
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding:1.5rem;
+      margin:1.5rem 0;
+    }
+    .observation-title {
+      font-size:0.75rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.1em; color: var(--ps-gold); margin-bottom:0.75rem;
+      display:flex; align-items:center; gap:0.5rem;
+    }
+    .observation-text { color: var(--text-secondary); font-size:0.97rem; line-height:1.7; margin:0; }
+
+    /* Métadonnées résultat */
+    .result-meta {
+      display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;
+      margin-top:1rem;
+    }
+    .result-meta-item {
+      display:flex; align-items:center; gap:0.4rem;
+      font-size:0.88rem; color: var(--text-muted);
+      font-family:'JetBrains Mono',monospace;
+    }
+    .result-meta-item i { color: var(--ps-gold); }
+
+    /* Tableau détail réponses */
+    .detail-table {
+      width:100%; border-collapse:separate; border-spacing:0;
+      background: var(--bg-card);
+      border-radius: var(--radius-md); overflow:hidden;
+      border:1px solid var(--border-glass);
+      margin:1.5rem 0;
+    }
+    .detail-table th {
+      background:rgba(240,198,116,0.12); color: var(--ps-gold);
+      padding:0.85rem 1rem; text-align:left;
+      font-weight:700; font-size:0.82rem;
+      text-transform:uppercase; letter-spacing:0.05em;
+    }
+    .detail-table td {
+      padding:0.75rem 1rem;
+      border-top:1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align:top; font-size:0.88rem;
+    }
+    .detail-table tr.row-correct td { background:rgba(16,185,129,0.06); }
+    .detail-table tr.row-wrong   td { background:rgba(239,68,68,0.06); }
+    .detail-table tr.row-skip    td { background:rgba(245,158,11,0.06); }
+    .detail-table code {
+      background:rgba(0,0,0,0.3); color: var(--ps-gold);
+      padding:0.1rem 0.35rem; border-radius:4px;
+      font-family:'JetBrains Mono',monospace; font-size:0.82rem;
+    }
+    [data-bs-theme="light"] .detail-table code { background:rgba(26,31,58,0.08); color:#b45309; }
+
+    .icon-ok   { color: var(--ps-green);  font-size:1.1rem; }
+    .icon-ko   { color: var(--ps-red);    font-size:1.1rem; }
+    .icon-skip { color: var(--ps-orange); font-size:1.1rem; }
+
+    /* Boutons résultats */
+    .results-actions {
+      display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+      margin-top:2rem;
+    }
+    .btn-pdf {
+      padding:0.9rem 2rem;
+      background: linear-gradient(135deg, var(--ps-blue-deep), var(--ps-blue));
+      border:none; border-radius: var(--radius-md);
+      color:#fff; font-weight:700; font-size:1rem;
+      cursor:pointer; transition: all var(--transition);
+      display:inline-flex; align-items:center; gap:0.6rem;
+      box-shadow:0 6px 20px rgba(59,130,246,0.3);
+    }
+    .btn-pdf:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(59,130,246,0.5); }
+
+    .btn-restart {
+      padding:0.9rem 2rem;
+      background: var(--bg-card);
+      border:1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      color: var(--ps-gold); font-weight:700; font-size:1rem;
+      cursor:pointer; transition: all var(--transition);
+      display:inline-flex; align-items:center; gap:0.6rem;
+    }
+    .btn-restart:hover { border-color: var(--ps-gold); background:rgba(240,198,116,0.1); transform:translateY(-2px); }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+      .section-block { padding:2.5rem 0; }
+      .glass-card, .form-card { padding:1.5rem; }
+      .quiz-bar-inner { gap:0.75rem; }
+      .quiz-progress-bar-bg { width:80px; }
+      .timer-label { display:none; }
+      .question-card { padding:1.25rem; }
+    }
+    @media (max-width:480px) {
+      .results-actions { flex-direction:column; }
+      .btn-pdf, .btn-restart { width:100%; justify-content:center; }
+      .eval-stats { gap:1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <div class="progress-bar-fixed" id="progressBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Barre de progression"></div>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Navigation principale">
+      <div class="container d-flex align-items-center justify-content-between py-2">
+        <a href="index.html" class="navbar-brand-custom" aria-label="MODE 83 — Retour au déroulé pédagogique">
+          <div class="brand-icon" aria-hidden="true"><i class="bi bi-terminal-fill"></i></div>
+          <span>MODE 83 · TSSR PowerShell</span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <!-- <a href="index.html" class="nav-link-custom d-none d-md-inline-flex align-items-center gap-1">
+            <i class="bi bi-calendar3" aria-hidden="true"></i> Déroulé
+          </a> -->
+          <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre">
+            <i class="bi bi-moon-stars-fill" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+  <div class="container">
+
+    <!-- ============================================
+         ÉCRAN 1 — IDENTIFICATION
+         ============================================ -->
+    <div id="screen-ident" class="screen active">
+
+      <div class="hero-eval">
+        <div class="hero-badge" aria-hidden="true">
+          <i class="bi bi-clipboard-check-fill"></i>
+          <span>Évaluation Diagnostic · Positionnement en entrée de formation sur PowerShell</span>
+        </div>
+        <h1>
+          Évaluation Diagnostic<br>
+          PowerShell TSSR session <script>document.write(new Date().getFullYear());</script>
+        </h1>
+        <p class="hero-subtitle">
+          Ce QCM de <strong>20 questions</strong> permet d'évaluer votre niveau réel en PowerShell
+          avant le début de la formation. <br> Les résultats aident le formateur
+          à <strong>adapter le rythme pédagogique</strong> à chaque stagiaire.
+        </p>
+        <div class="eval-stats" role="list">
+          <div class="eval-stat" role="listitem">
+            <span class="eval-stat-value">20</span>
+            <span class="eval-stat-label">Questions QCM</span>
+          </div>
+          <div class="eval-stat" role="listitem">
+            <span class="eval-stat-value">30</span>
+            <span class="eval-stat-label">Minutes maximum</span>
+          </div>
+          <div class="eval-stat" role="listitem">
+            <span class="eval-stat-value">4</span>
+            <span class="eval-stat-label">Niveaux évalués</span>
+          </div>
+          <div class="eval-stat" role="listitem">
+            <span class="eval-stat-value">PDF</span>
+            <span class="eval-stat-label">Résultat téléchargeable</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" style="padding-top:0;">
+        <!-- Début du formulaire d'identification -->
+        <div class="form-card fade-in" id="ident-form-card">
+          <h2 style="text-align:center; margin-bottom:0.25rem; font-size: 1.6rem;">
+            <i class="bi bi-person-badge-fill text-warning me-2" aria-hidden="true"></i>
+            Identification du stagiaire
+          </h2>
+          <p style="text-align:center; color:var(--text-muted); font-size:0.92rem; margin-bottom:1.75rem;">
+            Ces informations apparaîtront sur le rapport PDF à transmettre au formateur.
+          </p>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="input-prenom" class="form-label-custom">
+                <i class="bi bi-person-fill" aria-hidden="true"></i> Prénom : <span style="color: #fff;">*</span>
+              </label>
+              <input
+                type="text" id="input-prenom"
+                class="form-control-custom"
+                placeholder="ex. Jean"
+                autocomplete="given-name"
+                maxlength="60"
+              >
+            </div>
+            <div class="col-sm-6">
+              <label for="input-nom" class="form-label-custom">
+                <i class="bi bi-person-fill" aria-hidden="true"></i> Nom : <span style="color: #fff;">*</span>
+              </label>
+              <input
+                type="text" id="input-nom"
+                class="form-control-custom"
+                placeholder="ex. DURAND"
+                autocomplete="family-name"
+                maxlength="60"
+                style="text-transform:uppercase;"
+              >
+            </div>
+          </div>
+
+          <label class="form-label-custom">
+            <i class="bi bi-calendar-event-fill" aria-hidden="true"></i>
+            Date et heure de l'évaluation :
+          </label>
+          <div class="datetime-display" aria-live="polite" aria-label="Heure courante">
+            <i class="bi bi-clock-fill" aria-hidden="true"></i>
+            <span class="datetime-text" id="live-datetime">—</span>
+          </div>
+
+          <div class="callout callout-info mt-4" style="margin-bottom:0;">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Consignes</div>
+              <strong>30 minutes</strong> pour répondre aux 20 questions. <br> Chaque question comporte
+              <strong>4 propositions</strong>, une seule est correcte. <br> Le minuteur démarre dès que vous
+              cliquez sur « Commencer ». <br> À la fin, un PDF téléchargeable sera généré automatiquement.
+            </div>
+          </div>
+
+          <div id="ident-error" style="display:none;" class="callout callout-warn mt-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <div>
+              <div class="callout-title">Champs obligatoires</div>
+              Veuillez renseigner votre prénom et votre nom avant de commencer.
+            </div>
+          </div>
+
+          <button class="btn-start" id="btn-start" type="button">
+            <!-- <i class="bi bi-play-circle-fill" aria-hidden="true"></i> -->
+           ▶️ Commencer l'évaluation
+          </button>
+        </div>
+        <!-- Fin du formulaire d'identification -->
+      </div>
+    </div><!-- /screen-ident -->
+
+    <!-- ============================================
+         ÉCRAN 2 — QUIZ
+         ============================================ -->
+    <div id="screen-quiz" class="screen">
+
+      <!-- Barre sticky timer -->
+      <div class="quiz-sticky-bar" id="quiz-sticky-bar" role="region" aria-label="Progression et temps restant">
+        <div class="container quiz-bar-inner">
+          <div class="quiz-stagiaire">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            <span id="bar-stagiaire-name">—</span>
+          </div>
+
+          <div class="timer-widget" id="timer-widget" role="timer" aria-live="polite" aria-label="Temps restant">
+            <i class="bi bi-hourglass-split timer-icon" id="timer-icon" aria-hidden="true"></i>
+            <div>
+              <div class="timer-value" id="timer-display">30:00</div>
+              <div class="timer-label">Temps restant</div>
+            </div>
+          </div>
+
+          <div class="quiz-progress-wrap" aria-label="Réponses données">
+            <div class="quiz-progress-bar-bg" aria-hidden="true">
+              <div class="quiz-progress-bar-fill" id="quiz-progress-fill"></div>
+            </div>
+            <div class="quiz-progress-label" id="quiz-progress-label">0 / 20</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions -->
+      <div class="section-block" style="padding-top:2rem;">
+        <div class="section-number">Évaluation — PowerShell TSSR session <script>document.write(new Date().getFullYear());</script></div>
+        <div class="section-title">
+          <div class="section-icon gold" aria-hidden="true"><i class="bi bi-clipboard2-check-fill"></i></div>
+          <h2>Questionnaire de niveau PowerShell</h2>
+        </div>
+
+        <div id="questions-container" role="form" aria-label="20 questions QCM PowerShell">
+          <!-- Questions générées par JavaScript -->
+        </div>
+
+        <div class="btn-submit-wrap">
+          <button class="btn-submit" id="btn-submit" type="button">
+            <i class="bi bi-send-fill" aria-hidden="true"></i>
+            Terminer l'évaluation
+          </button>
+          <p class="unanswered-warning" id="unanswered-warning" role="alert">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span id="unanswered-count">0</span> question(s) sans réponse. Confirmez-vous la soumission ?
+          </p>
+        </div>
+      </div>
+    </div><!-- /screen-quiz -->
+
+    <!-- ============================================
+         ÉCRAN 3 — RÉSULTATS
+         ============================================ -->
+    <div id="screen-results" class="screen">
+
+      <div class="section-block" style="padding-top:2.5rem;">
+        <div class="section-number">Résultats — Évaluation PowerShell TSSR</div>
+        <div class="section-title">
+          <div class="section-icon gold" aria-hidden="true"><i class="bi bi-trophy-fill"></i></div>
+          <h2>Votre résultat</h2>
+        </div>
+
+        <!-- Score + niveau -->
+        <div class="result-score-card fade-in" id="result-score-card">
+          <div class="score-circle" id="score-circle" aria-label="Score">
+            <div class="score-circle-value" id="score-value">—</div>
+            <div class="score-circle-total">/ 20</div>
+          </div>
+          <div class="score-pct" id="score-pct">—</div>
+          <div id="level-badge-wrap">
+            <!-- Badge injecté par JS -->
+          </div>
+          <div class="result-meta" aria-label="Informations de passation">
+            <div class="result-meta-item">
+              <i class="bi bi-person-badge" aria-hidden="true"></i>
+              <span id="res-name">—</span>
+            </div>
+            <div class="result-meta-item">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <span id="res-date">—</span>
+            </div>
+            <div class="result-meta-item">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span id="res-duration">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Observation -->
+        <div class="observation-card fade-in" id="observation-card">
+          <div class="observation-title">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+            Observation pédagogique du formateur
+          </div>
+          <p class="observation-text" id="observation-text">—</p>
+        </div>
+
+        <!-- Boutons -->
+        <div class="results-actions fade-in">
+          <button class="btn-pdf" id="btn-pdf" type="button">
+            <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
+            Télécharger le résultat en PDF
+          </button>
+          <button class="btn-restart" id="btn-restart" type="button">
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            Recommencer l'évaluation
+          </button>
+        </div>
+
+        <!-- Détail des réponses -->
+        <div class="glass-card fade-in mt-4" id="detail-card">
+          <h3>
+            <i class="bi bi-list-check me-2 text-warning" aria-hidden="true"></i>
+            Détail des réponses
+          </h3>
+          <div class="table-responsive">
+            <table class="detail-table" id="detail-table" aria-label="Détail des 20 réponses">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:42px;">#</th>
+                  <th scope="col">Question</th>
+                  <th scope="col">Votre réponse</th>
+                  <th scope="col">Bonne réponse</th>
+                  <th scope="col" style="width:40px;text-align:center;">✓/✗</th>
+                </tr>
+              </thead>
+              <tbody id="detail-tbody">
+                <!-- Généré par JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /screen-results -->
+
+  </div>
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-brand">
+        <i class="bi bi-clipboard-check me-2" aria-hidden="true"></i>Évaluation diagnostic PowerShell TSSR session <script>document.write(new Date().getFullYear());</script>
+      </div>
+      <p class="footer-text">
+        Outil de positionnement pour la formation <strong>Technicien Supérieur Systèmes et Réseaux</strong>
+      </p>
+      <p class="footer-text mb-0">
+        <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>MODE 83 — Centre de formation digital, Draguignan (Var)
+      </p>
+      <div class="footer-meta">
+        © <script>document.write(new Date().getFullYear());</script> — Formation TSSR · Évaluation confidentielle destinée au formateur<br>
+        <span class="mt-2 d-inline-block">
+          <i class="bi bi-universal-access-circle me-1" aria-hidden="true"></i>Accessibilité WCAG AA ·
+          <i class="bi bi-filetype-pdf me-1 ms-2" aria-hidden="true"></i>Export PDF jsPDF 2.5 ·
+          <i class="bi bi-code-slash me-1 ms-2" aria-hidden="true"></i>HTML5 + Bootstrap 5.3.0
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut de la page" title="Retour en haut">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.0 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       1. DONNÉES — 20 QUESTIONS QCM POWERSHELL
+          correct : index 0-based de la bonne réponse
+          Les balises <code> sont rendues en HTML dans la question
+          et en texte brut dans le PDF.
+       ============================================================ */
+    const QUESTIONS = [
+      // ── BLOC A : FONDAMENTAUX (Q1-5) ──────────────────────────
+      {
+        block: 'A',
+        blockLabel: 'Fondamentaux — Cmdlets et environnement',
+        text: 'La logique de nommage des cmdlets PowerShell suit le pattern :',
+        options: ['Classe.Méthode()', 'action_objet', 'Verbe-Nom', 'Nom-Verbe'],
+        correct: 2
+      },
+      {
+        block: 'A',
+        text: 'Quelle cmdlet liste les fichiers et dossiers d\'un répertoire ?',
+        options: ['List-Directory', '<code>Get-ChildItem</code>', '<code>Show-Files</code>', '<code>Read-Folder</code>'],
+        optionsPlain: ['List-Directory', 'Get-ChildItem', 'Show-Files', 'Read-Folder'],
+        correct: 1
+      },
+      {
+        block: 'A',
+        text: 'Quelle cmdlet permet d\'afficher du texte coloré dans la console PowerShell ?',
+        options: ['<code>Print-Color</code>', '<code>Display-Text</code>', '<code>Write-Host</code>', '<code>Out-Console</code>'],
+        optionsPlain: ['Print-Color', 'Display-Text', 'Write-Host', 'Out-Console'],
+        correct: 2
+      },
+      {
+        block: 'A',
+        text: 'Pour lister tous les services Windows et leur état en cours, on utilise :',
+        options: ['<code>Show-Service</code>', '<code>List-Tasks</code>', '<code>Get-Service</code>', '<code>View-Services</code>'],
+        optionsPlain: ['Show-Service', 'List-Tasks', 'Get-Service', 'View-Services'],
+        correct: 2
+      },
+      {
+        block: 'A',
+        text: 'La cmdlet PowerShell équivalente à la commande <code>ping</code> réseau est :',
+        options: ['<code>Invoke-Ping</code>', '<code>Test-NetPing</code>', '<code>Check-Connection</code>', '<code>Test-Connection</code>'],
+        optionsPlain: ['Invoke-Ping', 'Test-NetPing', 'Check-Connection', 'Test-Connection'],
+        correct: 3
+      },
+      // ── BLOC B : VARIABLES, SCRIPTS, PIPELINE (Q6-10) ─────────
+      {
+        block: 'B',
+        blockLabel: 'Variables, scripts et pipeline',
+        text: 'La syntaxe correcte pour déclarer et affecter une variable en PowerShell est :',
+        options: ['<code>var age = 42</code>', '<code>set age = 42</code>', '<code>$age = 42</code>', '<code>variable age = 42</code>'],
+        optionsPlain: ['var age = 42', 'set age = 42', '$age = 42', 'variable age = 42'],
+        correct: 2
+      },
+      {
+        block: 'B',
+        text: 'Quelle cmdlet filtre les éléments d\'un pipeline selon une condition ?',
+        options: ['<code>Filter-Object</code>', '<code>Where-Object</code>', '<code>Select-Filter</code>', '<code>Limit-Object</code>'],
+        optionsPlain: ['Filter-Object', 'Where-Object', 'Select-Filter', 'Limit-Object'],
+        correct: 1
+      },
+      {
+        block: 'B',
+        text: 'Quel paramètre PowerShell permet de simuler une commande sans l\'exécuter réellement ?',
+        options: ['<code>-Preview</code>', '<code>-DryRun</code>', '<code>-Simulate</code>', '<code>-WhatIf</code>'],
+        optionsPlain: ['-Preview', '-DryRun', '-Simulate', '-WhatIf'],
+        correct: 3
+      },
+      {
+        block: 'B',
+        text: 'Pour exporter un tableau d\'objets en CSV propre, sans l\'entête de type .NET, on utilise :',
+        options: [
+          '<code>Export-Csv -NoTypeInformation</code>',
+          '<code>Save-Csv -Clean</code>',
+          '<code>Out-CSV -NoHeader</code>',
+          '<code>Write-Csv -Skip</code>'
+        ],
+        optionsPlain: ['Export-Csv -NoTypeInformation', 'Save-Csv -Clean', 'Out-CSV -NoHeader', 'Write-Csv -Skip'],
+        correct: 0
+      },
+      {
+        block: 'B',
+        text: 'La politique d\'exécution PowerShell qui autorise les scripts locaux non signés est :',
+        options: [
+          '<code>Set-ExecutionPolicy AllSigned</code>',
+          '<code>Set-ExecutionPolicy Restricted</code>',
+          '<code>Set-ExecutionPolicy RemoteSigned</code>',
+          '<code>Enable-Execution Local</code>'
+        ],
+        optionsPlain: ['Set-ExecutionPolicy AllSigned', 'Set-ExecutionPolicy Restricted', 'Set-ExecutionPolicy RemoteSigned', 'Enable-Execution Local'],
+        correct: 2
+      },
+      // ── BLOC C : FONCTIONS, OBJETS, GESTION D'ERREURS (Q11-15) ─
+      {
+        block: 'C',
+        blockLabel: 'Fonctions, objets structurés et gestion d\'erreurs',
+        text: 'Pour déclarer un paramètre obligatoire dans une fonction PowerShell, on écrit :',
+        options: [
+          '<code>function Test($param!) {}</code>',
+          '<code>function Test { param([Required]$param) }</code>',
+          '<code>function Test { param([Parameter(Mandatory=$true)]$param) }</code>',
+          '<code>function Test { mandatory($param) }</code>'
+        ],
+        optionsPlain: [
+          'function Test($param!) {}',
+          'function Test { param([Required]$param) }',
+          'function Test { param([Parameter(Mandatory=$true)]$param) }',
+          'function Test { mandatory($param) }'
+        ],
+        correct: 2
+      },
+      {
+        block: 'C',
+        text: 'La structure de gestion des erreurs en PowerShell est :',
+        options: [
+          '<code>on-error / handler</code>',
+          '<code>try / catch / finally</code>',
+          '<code>if ($error) / rescue</code>',
+          '<code>begin / error / end</code>'
+        ],
+        optionsPlain: ['on-error / handler', 'try / catch / finally', 'if ($error) / rescue', 'begin / error / end'],
+        correct: 1
+      },
+      {
+        block: 'C',
+        text: 'Pour lire uniquement les 50 dernières lignes d\'un fichier log, on utilise :',
+        options: [
+          '<code>Get-Content log.txt -Last 50</code>',
+          '<code>Get-Content log.txt -Tail 50</code>',
+          '<code>Read-Log log.txt -Lines 50</code>',
+          '<code>Show-Content log.txt -Bottom 50</code>'
+        ],
+        optionsPlain: ['Get-Content log.txt -Last 50', 'Get-Content log.txt -Tail 50', 'Read-Log log.txt -Lines 50', 'Show-Content log.txt -Bottom 50'],
+        correct: 1
+      },
+      {
+        block: 'C',
+        text: 'La syntaxe correcte pour créer un objet PowerShell structuré est :',
+        options: [
+          '<code>New-Object @{Nom=\'Test\'}</code>',
+          '<code>[PSCustomObject]@{Nom=\'Test\'}</code>',
+          '<code>PSObject.Create(@{Nom=\'Test\'})</code>',
+          '<code>Make-Object @{Nom=\'Test\'}</code>'
+        ],
+        optionsPlain: ["New-Object @{Nom='Test'}", "[PSCustomObject]@{Nom='Test'}", "PSObject.Create(@{Nom='Test'})", "Make-Object @{Nom='Test'}"],
+        correct: 1
+      },
+      {
+        block: 'C',
+        text: 'Quelle cmdlet permet de récupérer les connexions TCP actives sur le système ?',
+        options: [
+          '<code>Get-NetConnections</code>',
+          '<code>Show-TCP</code>',
+          '<code>List-TCPPorts</code>',
+          '<code>Get-NetTCPConnection</code>'
+        ],
+        optionsPlain: ['Get-NetConnections', 'Show-TCP', 'List-TCPPorts', 'Get-NetTCPConnection'],
+        correct: 3
+      },
+      // ── BLOC D : EXPERT (Q16-20) ───────────────────────────────
+      {
+        block: 'D',
+        blockLabel: 'Expert — Modules, automatisation et qualité',
+        text: 'Pour créer un module PowerShell professionnel et distribuable, la bonne approche est :',
+        options: [
+          'Un fichier <code>.ps1</code> importé par dot-sourcing',
+          'Un fichier <code>.psm1</code> avec <code>Export-ModuleMember</code> et un manifeste <code>.psd1</code>',
+          'Un fichier <code>.dll</code> compilé uniquement',
+          'Utiliser <code>New-Module</code> sans fichier <code>.psm1</code>'
+        ],
+        optionsPlain: [
+          'Un fichier .ps1 importé par dot-sourcing',
+          'Un fichier .psm1 avec Export-ModuleMember et un manifeste .psd1',
+          'Un fichier .dll compilé uniquement',
+          'Utiliser New-Module sans fichier .psm1'
+        ],
+        correct: 1
+      },
+      {
+        block: 'D',
+        text: 'Quelle cmdlet filtre les journaux d\'événements Windows avec une hashtable de critères ?',
+        options: [
+          '<code>Get-EventLog -Filter</code>',
+          '<code>Read-EventLog -Criteria</code>',
+          '<code>Get-WinEvent -FilterHashtable</code>',
+          '<code>Get-Events -Hash</code>'
+        ],
+        optionsPlain: ['Get-EventLog -Filter', 'Read-EventLog -Criteria', 'Get-WinEvent -FilterHashtable', 'Get-Events -Hash'],
+        correct: 2
+      },
+      {
+        block: 'D',
+        text: 'Pour créer et enregistrer une tâche planifiée PowerShell qui s\'exécute au démarrage, on utilise :',
+        options: [
+          '<code>Add-ScheduledScript -Boot</code>',
+          '<code>New-CronJob</code>',
+          '<code>New-ScheduledTaskAction</code> + <code>Register-ScheduledTask</code>',
+          '<code>Set-Task -Startup</code>'
+        ],
+        optionsPlain: [
+          'Add-ScheduledScript -Boot',
+          'New-CronJob',
+          'New-ScheduledTaskAction + Register-ScheduledTask',
+          'Set-Task -Startup'
+        ],
+        correct: 2
+      },
+      {
+        block: 'D',
+        text: 'Le framework de tests unitaires natif à l\'écosystème PowerShell est :',
+        options: ['MSTest', 'NUnit', 'xUnit', 'Pester'],
+        correct: 3
+      },
+      {
+        block: 'D',
+        text: 'La cmdlet DSC qui vérifie la conformité d\'un nœud <strong>sans appliquer</strong> de modification est :',
+        options: [
+          '<code>Check-DscConfiguration</code>',
+          '<code>Test-DscConfiguration</code>',
+          '<code>Invoke-DscConfiguration -Test</code>',
+          '<code>Verify-DSC</code>'
+        ],
+        optionsPlain: ['Check-DscConfiguration', 'Test-DscConfiguration', 'Invoke-DscConfiguration -Test', 'Verify-DSC'],
+        correct: 1
+      }
+    ];
+
+    /* Noms de blocs */
+    const BLOCK_LABELS = {
+      A: 'Bloc A — Fondamentaux',
+      B: 'Bloc B — Variables, scripts et pipeline',
+      C: 'Bloc C — Fonctions, objets et gestion d\'erreurs',
+      D: 'Bloc D — Expert : modules, automatisation et qualité'
+    };
+
+    /* ============================================================
+       2. NIVEAUX — seuils, badges, observations
+       ============================================================ */
+    function getLevel(score) {
+      if (score <= 5)  return 'debutant';
+      if (score <= 12) return 'intermediaire';
+      if (score <= 17) return 'avance';
+      return 'expert';
+    }
+
+    const LEVELS = {
+      debutant: {
+        label: 'Débutant',
+        icon: 'bi-mortarboard-fill',
+        cssClass: 'level-debutant',
+        color: '#f0c674',
+        observation: 'Vous démarrez votre découverte de PowerShell. La formation reprendra toutes les bases depuis le début : logique Verbe-Nom, cmdlets fondamentales, navigation système de fichiers et premiers scripts. Un accompagnement renforcé avec exercices guidés est recommandé. Pas d\'inquiétude — chaque TSSR expert a débuté exactement là où vous en êtes.',
+        observationShort: 'Niveau débutant — découverte de PowerShell. Formation adaptée au niveau de base, accompagnement renforcé recommandé.'
+      },
+      intermediaire: {
+        label: 'Intermédiaire',
+        icon: 'bi-bar-chart-fill',
+        cssClass: 'level-intermediaire',
+        color: '#93c5fd',
+        observation: 'Vous possédez des bases solides en PowerShell et maîtrisez les cmdlets courantes. La formation consolidera ces acquis et vous fera progresser vers les scripts structurés, les boucles, les fonctions paramétrées et les premiers outils métier TSSR. Le rythme sera progressif avec des exercices adaptés à votre niveau.',
+        observationShort: 'Niveau intermédiaire — bases solides. Progression vers les scripts structurés, fonctions et outils métier TSSR.'
+      },
+      avance: {
+        label: 'Avancé',
+        icon: 'bi-cpu-fill',
+        cssClass: 'level-avance',
+        color: '#06b6d4',
+        observation: 'Vous maîtrisez bien PowerShell et êtes capable d\'écrire des scripts fonctionnels. La formation vous amènera vers les techniques professionnelles : modules réutilisables, gestion d\'erreurs avancée avec try/catch, rapports HTML stylisés et automatisation planifiée. Vous pourrez prendre rapidement de l\'autonomie et accompagner les autres stagiaires.',
+        observationShort: 'Niveau avancé — bonne maîtrise. Formation orientée vers les techniques professionnelles et l\'automatisation avancée.'
+      },
+      expert: {
+        label: 'Expert',
+        icon: 'bi-stars',
+        cssClass: 'level-expert',
+        color: '#c4b5fd',
+        observation: 'Vous avez un niveau expert en PowerShell. Vous pouvez participer activement aux échanges et partager votre expérience avec le groupe. La formation mettra l\'accent sur les patterns avancés : modules .psm1/.psd1 avec manifestes, framework Pester pour les tests unitaires, rapports HTML stylisés via ConvertTo-Html, configurations DSC et tâches planifiées SYSTEM. Votre expertise sera une ressource précieuse pour le groupe.',
+        observationShort: 'Niveau expert — maîtrise confirmée. Formation axée sur les patterns avancés : Pester, DSC, modules .psm1/.psd1 et rapports HTML.'
+      }
+    };
+
+    /* ============================================================
+       3. ÉTAT APPLICATIF
+       ============================================================ */
+    let state = {
+      prenom: '',
+      nom: '',
+      startDatetime: null,    // Date object
+      startDatetimeStr: '',   // Chaîne française affichée
+      endDatetime: null,
+      answers: new Array(20).fill(null),  // index option choisie ou null
+      score: 0,
+      level: '',
+      timeLeft: 1800,         // secondes
+      timerInterval: null,
+      elapsedSeconds: 0,
+      submitted: false
+    };
+
+    /* ============================================================
+       4. HELPERS DATE / HEURE EN FRANÇAIS
+       ============================================================ */
+    const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    const MOIS  = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+    function formatDateFR(d) {
+      return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    function formatTimeFR(d) {
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mm = String(d.getMinutes()).padStart(2,'0');
+      const ss = String(d.getSeconds()).padStart(2,'0');
+      return `${hh}h${mm}:${ss}`;
+    }
+    function formatDatetimeFR(d) {
+      return `${formatDateFR(d)} à ${formatTimeFR(d)}`;
+    }
+    function formatDuration(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      if (m === 0) return `${s} sec`;
+      return `${m} min ${String(s).padStart(2,'0')} sec`;
+    }
+
+    /* ============================================================
+       5. HORLOGE EN DIRECT (écran identification)
+       ============================================================ */
+    const liveDt = document.getElementById('live-datetime');
+    function updateLiveClock() {
+      liveDt.textContent = formatDatetimeFR(new Date());
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    /* ============================================================
+       6. RENDU DES QUESTIONS
+       ============================================================ */
+    function stripTags(html) {
+      return html.replace(/<[^>]+>/g, '');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      let html = '';
+      let prevBlock = null;
+
+      QUESTIONS.forEach((q, idx) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const n = idx + 1;
+
+        // Titre de bloc (uniquement à la première question du bloc)
+        if (q.block !== prevBlock) {
+          const label = q.blockLabel || BLOCK_LABELS[q.block] || ('Bloc ' + q.block);
+          html += `
+          <div class="quiz-section-title" aria-label="${label}">
+            <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
+            ${label}
+          </div>`;
+          prevBlock = q.block;
+        }
+
+        html += `
+        <div class="question-card" id="qcard-${idx}" data-idx="${idx}" role="group" aria-labelledby="qlabel-${idx}">
+          <div class="question-num-badge" aria-hidden="true">Q${n}</div>
+          <p class="question-text" id="qlabel-${idx}">${q.text}</p>
+          <div class="options-list" role="radiogroup" aria-label="Options de la question ${n}">`;
+
+        q.options.forEach((opt, oi) => {
+          html += `
+            <div class="option-item">
+              <input
+                type="radio"
+                name="q${idx}"
+                id="q${idx}o${oi}"
+                value="${oi}"
+                aria-label="Option ${letters[oi]} : ${stripTags(opt)}"
+              >
+              <label class="option-label" for="q${idx}o${oi}">
+                <span class="option-dot" aria-hidden="true"></span>
+                <span class="option-letter" aria-hidden="true">${letters[oi]}</span>
+                <span class="option-text">${opt}</span>
+              </label>
+            </div>`;
+        });
+
+        html += `
+          </div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+
+      // Écouter les changements de réponse
+      QUESTIONS.forEach((q, idx) => {
+        q.options.forEach((_, oi) => {
+          const radio = document.getElementById(`q${idx}o${oi}`);
+          if (radio) radio.addEventListener('change', () => onAnswerChange(idx, oi));
+        });
+      });
+    }
+
+    function onAnswerChange(qIdx, optIdx) {
+      state.answers[qIdx] = optIdx;
+      const card = document.getElementById(`qcard-${qIdx}`);
+      if (card) card.classList.add('answered');
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const answered = state.answers.filter(a => a !== null).length;
+      const pct = (answered / 20) * 100;
+      document.getElementById('quiz-progress-fill').style.width = pct + '%';
+      document.getElementById('quiz-progress-label').textContent = answered + ' / 20';
+    }
+
+    /* ============================================================
+       7. TIMER
+       ============================================================ */
+    function startTimer() {
+      const display = document.getElementById('timer-display');
+      const widget  = document.getElementById('timer-widget');
+      const icon    = document.getElementById('timer-icon');
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        state.elapsedSeconds++;
+
+        const m = Math.floor(state.timeLeft / 60);
+        const s = state.timeLeft % 60;
+        display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+        // Niveaux d'alerte
+        widget.classList.remove('warn','danger');
+        icon.className = 'bi bi-hourglass-split timer-icon';
+
+        if (state.timeLeft <= 120) {           // ≤ 2 min
+          widget.classList.add('danger');
+          icon.className = 'bi bi-exclamation-triangle-fill timer-icon';
+        } else if (state.timeLeft <= 600) {    // ≤ 10 min
+          widget.classList.add('warn');
+          icon.className = 'bi bi-hourglass-bottom timer-icon';
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.elapsedSeconds = 1800 - state.timeLeft;
+    }
+
+    /* ============================================================
+       8. NAVIGATION ENTRE ÉCRANS
+       ============================================================ */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ============================================================
+       9. DÉMARRER L'ÉVALUATION
+       ============================================================ */
+    document.getElementById('btn-start').addEventListener('click', () => {
+      const prenom = document.getElementById('input-prenom').value.trim();
+      const nom    = document.getElementById('input-nom').value.trim().toUpperCase();
+      const errDiv = document.getElementById('ident-error');
+
+      if (!prenom || !nom) {
+        errDiv.style.display = 'flex';
+        return;
+      }
+      errDiv.style.display = 'none';
+
+      state.prenom = prenom;
+      state.nom    = nom;
+      state.startDatetime = new Date();
+      state.startDatetimeStr = formatDatetimeFR(state.startDatetime);
+      state.answers = new Array(20).fill(null);
+      state.timeLeft = 1800;
+      state.elapsedSeconds = 0;
+      state.submitted = false;
+
+      document.getElementById('bar-stagiaire-name').textContent = `${prenom} ${nom}`;
+
+      renderQuestions();
+      showScreen('screen-quiz');
+      startTimer();
+    });
+
+    /* ============================================================
+       10. SOUMISSION DU QCM
+       ============================================================ */
+    let submitWarningShown = false;
+
+    document.getElementById('btn-submit').addEventListener('click', () => {
+      const unanswered = state.answers.filter(a => a === null).length;
+      const warnEl = document.getElementById('unanswered-warning');
+      const countEl = document.getElementById('unanswered-count');
+
+      if (unanswered > 0 && !submitWarningShown) {
+        countEl.textContent = unanswered;
+        warnEl.classList.add('visible');
+        submitWarningShown = true;
+        return;
+      }
+      warnEl.classList.remove('visible');
+      submitWarningShown = false;
+      submitQuiz(false);
+    });
+
+    function submitQuiz(autoSubmit) {
+      if (state.submitted) return;
+      state.submitted = true;
+      stopTimer();
+      state.endDatetime = new Date();
+
+      // Calcul du score
+      let score = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (state.answers[idx] === q.correct) score++;
+      });
+      state.score = score;
+      state.level = getLevel(score);
+
+      buildResults();
+      showScreen('screen-results');
+
+      // Lancer le fade-in
+      setTimeout(() => {
+        document.querySelectorAll('#screen-results .fade-in').forEach(el => el.classList.add('visible'));
+      }, 100);
+    }
+
+    /* ============================================================
+       11. CONSTRUIRE L'ÉCRAN RÉSULTATS
+       ============================================================ */
+    function buildResults() {
+      const lvl = LEVELS[state.level];
+      const pct = Math.round((state.score / 20) * 100);
+
+      // Score circle
+      document.getElementById('score-value').textContent = state.score;
+      document.getElementById('score-pct').textContent   = `${pct} %`;
+
+      // Badge niveau
+      document.getElementById('level-badge-wrap').innerHTML = `
+        <div class="level-result-badge ${lvl.cssClass}">
+          <i class="bi ${lvl.icon}" aria-hidden="true"></i>
+          ${lvl.label}
+        </div>`;
+
+      // Méta
+      document.getElementById('res-name').textContent     = `${state.prenom} ${state.nom}`;
+      document.getElementById('res-date').textContent     = state.startDatetimeStr;
+      document.getElementById('res-duration').textContent = `Durée : ${formatDuration(state.elapsedSeconds)}`;
+
+      // Observation
+      document.getElementById('observation-text').textContent = lvl.observation;
+
+      // Tableau détail
+      buildDetailTable();
+    }
+
+    function buildDetailTable() {
+      const tbody = document.getElementById('detail-tbody');
+      const letters = ['A','B','C','D'];
+      let rows = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const given    = state.answers[idx];
+        const isCorrect = given === q.correct;
+        const isSkip    = given === null;
+
+        const rowClass = isSkip ? 'row-skip' : (isCorrect ? 'row-correct' : 'row-wrong');
+        const icon     = isSkip
+          ? '<i class="bi bi-dash-circle icon-skip" aria-label="Sans réponse"></i>'
+          : (isCorrect
+            ? '<i class="bi bi-check-circle-fill icon-ok" aria-label="Correct"></i>'
+            : '<i class="bi bi-x-circle-fill icon-ko" aria-label="Incorrect"></i>');
+
+        const opts = q.optionsPlain || q.options.map(o => stripTags(o));
+
+        const givenText   = given !== null ? `${letters[given]}. ${opts[given]}` : '—';
+        const correctText = `${letters[q.correct]}. ${opts[q.correct]}`;
+        const qText       = stripTags(q.text);
+
+        rows += `
+          <tr class="${rowClass}">
+            <td style="font-family:'JetBrains Mono',monospace;font-weight:700;text-align:center;">${idx+1}</td>
+            <td>${qText}</td>
+            <td style="${isSkip ? 'color:var(--ps-orange)' : (!isCorrect ? 'color:var(--ps-red)' : '')}">${givenText}</td>
+            <td style="color:var(--ps-green);">${correctText}</td>
+            <td style="text-align:center;">${icon}</td>
+          </tr>`;
+      });
+
+      tbody.innerHTML = rows;
+    }
+
+    /* ============================================================
+       12. GÉNÉRATION PDF AVEC jsPDF + autoTable
+       ============================================================ */
+    document.getElementById('btn-pdf').addEventListener('click', generatePDF);
+
+    function generatePDF() {
+      if (typeof window.jspdf === 'undefined') {
+        alert('La bibliothèque PDF n\'est pas encore chargée. Veuillez patienter un instant et réessayer.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const lvl  = LEVELS[state.level];
+      const pct  = Math.round((state.score / 20) * 100);
+      const letters = ['A','B','C','D'];
+
+      // ── Couleurs ──────────────────────────────────────
+      const C_DARK   = [10, 14, 39];     // #0a0e27
+      const C_GOLD   = [240, 198, 116];  // --ps-gold
+      const C_BLUE   = [59, 130, 246];   // --ps-blue
+      const C_CYAN   = [6, 182, 212];    // --ps-cyan
+      const C_GREEN  = [16, 185, 129];   // --ps-green
+      const C_RED    = [239, 68, 68];    // --ps-red
+      const C_ORANGE = [245, 158, 11];   // --ps-orange
+      const C_PURPLE = [139, 92, 246];   // --ps-purple
+      const C_WHITE  = [245, 247, 255];  // --text-primary
+      const C_MUTED  = [136, 146, 176];  // --text-muted
+      const C_CARDLO = [26, 33, 69];     // bg-tertiary
+
+      const levelColors = {
+        debutant: C_GOLD, intermediaire: C_BLUE, avance: C_CYAN, expert: C_PURPLE
+      };
+      const lvlColor = levelColors[state.level] || C_GOLD;
+
+      const W = 210; // mm A4 largeur
+      let Y = 0;
+
+      // ── FOND SOMBRE ───────────────────────────────────
+      doc.setFillColor(...C_DARK);
+      doc.rect(0, 0, W, 297, 'F');
+
+      // ── BANDE SUPÉRIEURE DÉGRADÉE ─────────────────────
+      doc.setFillColor(...C_GOLD);
+      doc.rect(0, 0, W/3, 3, 'F');
+      doc.setFillColor(...C_BLUE);
+      doc.rect(W/3, 0, W/3, 3, 'F');
+      doc.setFillColor(...C_CYAN);
+      doc.rect((W/3)*2, 0, W/3, 3, 'F');
+
+      Y = 12;
+
+      // ── EN-TÊTE ───────────────────────────────────────
+      // Logo / icône textuel
+      doc.setFillColor(...C_GOLD);
+      doc.roundedRect(14, Y, 12, 12, 2, 2, 'F');
+      doc.setTextColor(10, 14, 39);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.text('PS', 20, Y+7.5, { align:'center' });
+
+      doc.setTextColor(...C_WHITE);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.text('MODE 83 \u2014 Formation TSSR', 30, Y+5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C_MUTED);
+      doc.text('Centre de formation digital \u00b7 Draguignan (Var)', 30, Y+10);
+
+      // Ligne séparatrice
+      Y += 18;
+      doc.setDrawColor(...C_GOLD);
+      doc.setLineWidth(0.4);
+      doc.line(14, Y, W-14, Y);
+      Y += 6;
+
+      // ── TITRE PRINCIPAL ───────────────────────────────
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(17);
+      doc.setTextColor(...C_GOLD);
+      doc.text('\u00c9VALUATION DIAGNOSTIC POWERSHELL TSSR', W/2, Y, { align:'center' });
+      Y += 6;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(...C_MUTED);
+      doc.text('Positionnement en entr\u00e9e de formation \u00b7 QCM 20 questions \u00b7 Dur\u00e9e : 30 minutes', W/2, Y, { align:'center' });
+      Y += 10;
+
+      // ── BLOC INFOS STAGIAIRE ──────────────────────────
+      doc.setFillColor(...C_CARDLO);
+      doc.roundedRect(14, Y, W-28, 28, 3, 3, 'F');
+      doc.setDrawColor(...C_GOLD);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(14, Y, W-28, 28, 3, 3, 'S');
+
+      // Trait gauche doré
+      doc.setFillColor(...C_GOLD);
+      doc.rect(14, Y, 2.5, 28, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.setTextColor(...C_GOLD);
+      doc.text('INFORMATIONS STAGIAIRE', 20, Y+6);
+
+      const infoLeft  = 20;
+      const infoRight = 112;
+      doc.setFontSize(9);
+
+      // Colonne gauche
+      doc.setTextColor(...C_MUTED);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Nom complet :', infoLeft, Y+13);
+      doc.text('Date        :', infoLeft, Y+20);
+      doc.text('Heure       :', infoLeft, Y+27);
+
+      doc.setTextColor(...C_WHITE);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`${state.prenom.toUpperCase()} ${state.nom}`, infoLeft+28, Y+13);
+      doc.setFont('helvetica', 'normal');
+      doc.text(formatDateFR(state.startDatetime), infoLeft+28, Y+20);
+      doc.text(formatTimeFR(state.startDatetime), infoLeft+28, Y+27);
+
+      // Colonne droite
+      doc.setTextColor(...C_MUTED);
+      doc.text('Dur\u00e9e :', infoRight, Y+13);
+      doc.text('Fin   :', infoRight, Y+20);
+      doc.text('Soumis :', infoRight, Y+27);
+
+      doc.setTextColor(...C_WHITE);
+      doc.setFont('helvetica', 'bold');
+      doc.text(formatDuration(state.elapsedSeconds), infoRight+20, Y+13);
+      doc.setFont('helvetica', 'normal');
+      doc.text(state.endDatetime ? formatTimeFR(state.endDatetime) : '\u2014', infoRight+20, Y+20);
+      doc.text(state.submitted ? 'Oui' : '\u2014', infoRight+20, Y+27);
+
+      Y += 34;
+
+      // ── BLOC RÉSULTAT ─────────────────────────────────
+      doc.setFillColor(...C_CARDLO);
+      doc.roundedRect(14, Y, W-28, 32, 3, 3, 'F');
+      doc.setDrawColor(...lvlColor);
+      doc.setLineWidth(0.5);
+      doc.roundedRect(14, Y, W-28, 32, 3, 3, 'S');
+      doc.setFillColor(...lvlColor);
+      doc.rect(14, Y, 2.5, 32, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.setTextColor(...lvlColor);
+      doc.text('R\u00c9SULTAT', 20, Y+6);
+
+      // Score
+      doc.setFontSize(26);
+      doc.setTextColor(...C_GOLD);
+      doc.text(`${state.score}`, infoLeft, Y+22);
+      doc.setFontSize(11);
+      doc.setTextColor(...C_MUTED);
+      doc.text('/ 20', infoLeft+14, Y+22);
+
+      doc.setFontSize(18);
+      doc.setTextColor(...C_GOLD);
+      doc.text(`${pct} %`, infoLeft+30, Y+22);
+
+      // Niveau
+      doc.setFillColor(...lvlColor.map(c => Math.min(255, c+80)));
+      doc.roundedRect(infoRight-5, Y+10, 55, 13, 6, 6, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(...lvlColor);
+      doc.text(`NIVEAU : ${lvl.label.toUpperCase()}`, infoRight+22, Y+18.5, { align:'center' });
+
+      Y += 38;
+
+      // ── OBSERVATION ───────────────────────────────────
+      doc.setFillColor(16, 20, 50);
+      doc.roundedRect(14, Y, W-28, 2, 0, 0, 'F'); // faux header
+      doc.setFillColor(...C_CARDLO);
+      doc.roundedRect(14, Y, W-28, 38, 3, 3, 'F');
+      doc.setDrawColor(...C_BLUE);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(14, Y, W-28, 38, 3, 3, 'S');
+      doc.setFillColor(...C_BLUE);
+      doc.rect(14, Y, 2.5, 38, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.setTextColor(...C_BLUE);
+      doc.text('OBSERVATION P\u00c9DAGOGIQUE DU FORMATEUR', 20, Y+6);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C_WHITE);
+      const obsLines = doc.splitTextToSize(lvl.observation, W-46);
+      doc.text(obsLines.slice(0, 4), 20, Y+13);
+
+      Y += 44;
+
+      // ── TABLEAU DÉTAIL ────────────────────────────────
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(...C_GOLD);
+      doc.text('D\u00c9TAIL DES R\u00c9PONSES', 14, Y);
+      Y += 4;
+
+      // Construire les données
+      const tableRows = QUESTIONS.map((q, idx) => {
+        const given = state.answers[idx];
+        const isOk  = given === q.correct;
+        const isSkip = given === null;
+        const opts = q.optionsPlain || q.options.map(o => stripTags(o));
+
+        const givenText   = given !== null ? `${letters[given]}. ${opts[given]}` : '\u2014';
+        const correctText = `${letters[q.correct]}. ${opts[q.correct]}`;
+        const result      = isSkip ? '\u25a1' : (isOk ? '\u2713' : '\u2717');
+
+        return [
+          idx + 1,
+          stripTags(q.text),
+          givenText,
+          correctText,
+          result
+        ];
+      });
+
+      doc.autoTable({
+        startY: Y,
+        head: [['#', 'Question', 'Votre r\u00e9ponse', 'Bonne r\u00e9ponse', '\u2713/\u2717']],
+        body: tableRows,
+        theme: 'plain',
+        styles: {
+          font: 'helvetica',
+          fontSize: 7,
+          cellPadding: 2.5,
+          overflow: 'linebreak',
+          textColor: [197, 204, 229],
+          fillColor: [26, 33, 69],
+          lineColor: [40, 50, 90],
+          lineWidth: 0.2
+        },
+        headStyles: {
+          fillColor: [10, 14, 39],
+          textColor: C_GOLD,
+          fontStyle: 'bold',
+          fontSize: 7.5
+        },
+        columnStyles: {
+          0: { cellWidth: 8,  halign: 'center', fontStyle: 'bold', textColor: C_GOLD },
+          1: { cellWidth: 62 },
+          2: { cellWidth: 48 },
+          3: { cellWidth: 48 },
+          4: { cellWidth: 10, halign: 'center', fontStyle: 'bold' }
+        },
+        alternateRowStyles: { fillColor: [20, 26, 55] },
+        didParseCell: function(data) {
+          if (data.section === 'body' && data.column.index === 4) {
+            const v = data.cell.raw;
+            if (v === '\u2713') data.cell.styles.textColor = C_GREEN;
+            else if (v === '\u2717') data.cell.styles.textColor = C_RED;
+            else data.cell.styles.textColor = C_ORANGE;
+          }
+        },
+        margin: { left: 14, right: 14 }
+      });
+
+      // ── FOOTER PDF ────────────────────────────────────
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let p = 1; p <= pageCount; p++) {
+        doc.setPage(p);
+        const fY = 287;
+
+        // Bande inférieure
+        doc.setFillColor(...C_GOLD);
+        doc.rect(0, 294, W/3, 3, 'F');
+        doc.setFillColor(...C_BLUE);
+        doc.rect(W/3, 294, W/3, 3, 'F');
+        doc.setFillColor(...C_CYAN);
+        doc.rect((W/3)*2, 294, W/3, 3, 'F');
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.5);
+        doc.setTextColor(...C_MUTED);
+        doc.text(`\u00a9 2026 MODE 83 \u00b7 Document confidentiel destin\u00e9 au formateur \u00b7 G\u00e9n\u00e9r\u00e9 le ${formatDatetimeFR(new Date())}`, W/2, fY, { align:'center' });
+        doc.text(`Page ${p} / ${pageCount}`, W-14, fY, { align:'right' });
+      }
+
+      // ── SAUVEGARDE ────────────────────────────────────
+      const filename = `Evaluation_PS_${state.nom}_${state.prenom}_${state.startDatetime.getFullYear()}${String(state.startDatetime.getMonth()+1).padStart(2,'0')}${String(state.startDatetime.getDate()).padStart(2,'0')}.pdf`;
+      doc.save(filename);
+    }
+
+    /* ============================================================
+       13. RECOMMENCER
+       ============================================================ */
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.getElementById('input-prenom').value = '';
+      document.getElementById('input-nom').value = '';
+      state = {
+        prenom:'', nom:'', startDatetime:null, startDatetimeStr:'',
+        endDatetime:null, answers: new Array(20).fill(null),
+        score:0, level:'', timeLeft:1800, timerInterval:null,
+        elapsedSeconds:0, submitted:false
+      };
+      submitWarningShown = false;
+      showScreen('screen-ident');
+    });
+
+    /* ============================================================
+       14. BARRE DE PROGRESSION SCROLL
+       ============================================================ */
+    const progressBar = document.getElementById('progressBar');
+    function updateScrollProgress() {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? (window.pageYOffset / total) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive:true });
+
+    /* ============================================================
+       15. BOUTON RETOUR EN HAUT
+       ============================================================ */
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.pageYOffset > 500);
+    }, { passive:true });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+    /* ============================================================
+       16. TOGGLE THÈME
+       ============================================================ */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon   = document.getElementById('themeIcon');
+    const htmlEl      = document.documentElement;
+    const savedTheme  = localStorage.getItem('ps-theme') || 'dark';
+    htmlEl.setAttribute('data-bs-theme', savedTheme);
+    themeIcon.className = savedTheme === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-bs-theme', next);
+      localStorage.setItem('ps-theme', next);
+      themeIcon.className = next === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+    });
+
+    /* ============================================================
+       17. FADE-IN INITIAL
+       ============================================================ */
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+      document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       18. SONS RETOUR EN HAUT (identiques au déroulé)
+       ============================================================ */
+    let _ctx = null;
+    function getCtx() {
+      if (!_ctx) _ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (_ctx.state === 'suspended') _ctx.resume();
+      return _ctx;
+    }
+    function getMaster(ctx) {
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -6; comp.knee.value = 3; comp.ratio.value = 4;
+      comp.attack.value = 0.001; comp.release.value = 0.15;
+      comp.connect(ctx.destination); return comp;
+    }
+    function playDepart() {
+      const ctx = getCtx(), out = getMaster(ctx), now = ctx.currentTime;
+      const p = ctx.createOscillator(), pg = ctx.createGain();
+      p.type = 'sine'; p.frequency.setValueAtTime(120, now); p.frequency.exponentialRampToValueAtTime(38, now+0.18);
+      pg.gain.setValueAtTime(0.85, now); pg.gain.exponentialRampToValueAtTime(0.001, now+0.22);
+      p.connect(pg); pg.connect(out); p.start(now); p.stop(now+0.25);
+      const s = ctx.createOscillator(), sg = ctx.createGain(), hpf = ctx.createBiquadFilter();
+      s.type = 'sawtooth'; s.frequency.setValueAtTime(160, now+0.02); s.frequency.exponentialRampToValueAtTime(1800, now+0.42);
+      sg.gain.setValueAtTime(0, now); sg.gain.linearRampToValueAtTime(0.55, now+0.06); sg.gain.exponentialRampToValueAtTime(0.001, now+0.44);
+      hpf.type = 'highpass'; hpf.frequency.setValueAtTime(300, now); hpf.frequency.exponentialRampToValueAtTime(1400, now+0.42);
+      s.connect(hpf); hpf.connect(sg); sg.connect(out); s.start(now+0.02); s.stop(now+0.46);
+    }
+    function playArrival() {
+      const ctx = getCtx(), out = getMaster(ctx), now = ctx.currentTime;
+      [523.25,659.25,783.99,1046.50].forEach((f,i) => {
+        const t = now+[0,0.09,0.18,0.28][i], o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f,t);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.65, t+0.018); g.gain.exponentialRampToValueAtTime(0.001, t+0.95);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t+1);
+      });
+    }
+    let _scrolling=false, _arrived=false, _last=window.pageYOffset||0;
+    scrollTopBtn.addEventListener('click', () => { _scrolling=true; _arrived=false; playDepart(); });
+    window.addEventListener('scroll', () => {
+      if (!_scrolling||_arrived) return;
+      const pos = Math.round(window.pageYOffset||0);
+      if (pos<=3) { _arrived=true; _scrolling=false; playArrival(); return; }
+      if (pos>_last) _scrolling=false;
+      _last=pos;
+    }, { passive:true });
+    window.addEventListener('scroll', () => { _last=Math.round(window.pageYOffset||0); }, { passive:true });
+
+    console.log('%c✓ Évaluation Diagnostic PowerShell TSSR chargée', 'color:#f0c674;font-weight:bold;font-size:14px;');
+    console.log('%cFormation MODE 83 — Draguignan', 'color:#3b82f6;');
+
+  })();
+  </script>
+
+</body>
+</html>
